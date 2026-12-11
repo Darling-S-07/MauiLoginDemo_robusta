@@ -1,6 +1,7 @@
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Core;
 using Plugin.LocalNotification;
+using Plugin.LocalNotification.Core.Models;
 
 namespace MauiLoginDemo.Services
 {
@@ -56,7 +57,10 @@ namespace MauiLoginDemo.Services
                 Title = title,
                 Description = message,
                 ReturningData = "operation_completed",
-                NotificationTime = DateTime.Now.AddSeconds(1)
+                Schedule =
+        {
+            NotifyTime = DateTime.Now.AddSeconds(1)
+        }
             };
 
             await LocalNotificationCenter.Current.Show(request);
