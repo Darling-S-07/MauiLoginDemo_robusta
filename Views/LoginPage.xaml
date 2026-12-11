@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiLoginDemo.Views.LoginPage"
+             Title="Iniciar sesión">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="16" VerticalOptions="Center">
+
+                <Label Text="Bienvenido"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Label Text="Inicia sesión para continuar"
+                       FontSize="14"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,20" />
+
+                <Entry x:Name="UsernameEntry"
+                       Placeholder="Usuario (ej. emilys)"
+                       Keyboard="Text"
+                       HorizontalOptions="Start" />
+                <Label x:Name="UsernameErrorLabel"
+                       TextColor="Red"
+                       FontSize="12"
+                       IsVisible="False" />
+
+                <Entry x:Name="PasswordEntry"
+                       Placeholder="Contraseña"
+                       IsPassword="True" />
+                <Label x:Name="PasswordErrorLabel"
+                       TextColor="Red"
+                       FontSize="12"
+                       IsVisible="False" />
+
+                <Button x:Name="LoginButton"
+                        Text="Iniciar sesión"
+                        Clicked="OnLoginClicked"
+                        Margin="0,10,0,0" />
+
+                <ActivityIndicator x:Name="LoadingIndicator"
+                                    IsVisible="False"
+                                    IsRunning="False" />
+
+                <Label x:Name="GeneralErrorLabel"
+                       TextColor="Red"
+                       FontSize="14"
+                       HorizontalOptions="Center"
+                       IsVisible="False" />
+
+                <Button x:Name="RetryButton"
+                        Text="Reintentar"
+                        Clicked="OnRetryClicked"
+                        IsVisible="False"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        Margin="0,0,0,0" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Banner "Sin conexión": se muestra/oculta en tiempo real según ConnectivityChanged (requisito 2) -->
+        <Border x:Name="OfflineBanner"
+                IsVisible="False"
+                BackgroundColor="#D9534F"
+                VerticalOptions="Start"
+                HorizontalOptions="Fill"
+                Padding="12,8">
+            <Label Text="⚠ Sin conexión a internet"
+                   TextColor="White"
+                   FontSize="14"
+                   HorizontalOptions="Center" />
+        </Border>
+    </Grid>
+</ContentPage>

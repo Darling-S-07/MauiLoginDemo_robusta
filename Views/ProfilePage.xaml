@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiLoginDemo.Views.ProfilePage"
+             Title="Mi perfil">
+
+    <Grid>
+        <VerticalStackLayout Padding="30" Spacing="14" VerticalOptions="Center"
+                              x:Name="ContentLayout" IsVisible="False">
+
+            <Image x:Name="ProfileImage"
+                   HeightRequest="120"
+                   WidthRequest="120"
+                   Aspect="AspectFill"
+                   HorizontalOptions="Center">
+                <Image.Clip>
+                    <EllipseGeometry Center="60,60" RadiusX="60" RadiusY="60" />
+                </Image.Clip>
+            </Image>
+
+            <Label x:Name="NameLabel"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label x:Name="EmailLabel"
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Cerrar sesión"
+                    Clicked="OnLogoutClicked"
+                    Margin="0,30,0,0"
+                    BackgroundColor="#D9534F"
+                    TextColor="White" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout x:Name="ErrorLayout"
+                              IsVisible="False"
+                              VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              Spacing="12"
+                              Padding="30,0">
+            <Label x:Name="ErrorLabel"
+                   TextColor="Red"
+                   FontSize="14"
+                   HorizontalOptions="Center" />
+            <Button x:Name="RetryButton"
+                    Text="Reintentar"
+                    Clicked="OnRetryClicked"
+                    BackgroundColor="#512BD4"
+                    TextColor="White" />
+        </VerticalStackLayout>
+
+        <ActivityIndicator x:Name="LoadingIndicator"
+                            IsRunning="True"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
+        <!-- Banner "Sin conexión" en tiempo real (requisito 2) -->
+        <Border x:Name="OfflineBanner"
+                IsVisible="False"
+                BackgroundColor="#D9534F"
+                VerticalOptions="Start"
+                HorizontalOptions="Fill"
+                Padding="12,8">
+            <Label Text="⚠ Sin conexión a internet"
+                   TextColor="White"
+                   FontSize="14"
+                   HorizontalOptions="Center" />
+        </Border>
+    </Grid>
+</ContentPage>
